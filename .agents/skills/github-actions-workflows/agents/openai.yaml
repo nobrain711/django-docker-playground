@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Actions Workflows"
+  short_description: "Create robust GitHub Actions CI workflows"
+  default_prompt: "Use $github-actions-workflows to create or update a GitHub Actions workflow for this repository."

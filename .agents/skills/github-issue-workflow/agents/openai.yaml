@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Issue Workflow"
+  short_description: "Map GitHub issues to commits and PRs"
+  default_prompt: "Use $github-issue-workflow to inspect repository issues and connect them to commits or pull requests."

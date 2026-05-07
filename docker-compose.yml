@@ -1,0 +1,81 @@
+services:
+  database:
+    build:
+      context: ./database
+      dockerfile: Dockerfile
+    container_name: django_docker_playground_database
+    cgroup: host
+    cpus: ${DATABASE_CPUS}
+    mem_limit: ${DATABASE_MEMORY_LIMIT}
+    mem_reservation: ${DATABASE_MEMORY_RESERVATION}
+    pids_limit: ${DATABASE_PIDS_LIMIT}
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: ${DATABASE_NOFILE_SOFT}
+        hard: ${DATABASE_NOFILE_HARD}
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_INITDB_SKIP_TZINFO: ${MYSQL_INITDB_SKIP_TZINFO}
+      TZ: ${TZ}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD}
+            --silent",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: ${LOG_MAX_SIZE}
+        max-file: ${LOG_MAX_FILE}
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: django_docker_playground_backend
+    cgroup: host
+    cpus: ${BACKEND_CPUS}
+    mem_limit: ${BACKEND_MEMORY_LIMIT}
+    mem_reservation: ${BACKEND_MEMORY_RESERVATION}
+    pids_limit: ${BACKEND_PIDS_LIMIT}
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: ${BACKEND_NOFILE_SOFT}
+        hard: ${BACKEND_NOFILE_HARD}
+    environment:
+      TZ: ${TZ}
+      SQL_DB_HOST: ${SQL_DB_HOST}
+      SQL_DB_PORT: ${SQL_DB_PORT}
+      SQL_DB_NAME: ${SQL_DB_NAME}
+      SQL_DB_USER: ${SQL_DB_USER}
+      SQL_DB_PASSWORD: ${SQL_DB_PASSWORD}
+      NOSQL_DB_HOST: ${NOSQL_DB_HOST}
+      NOSQL_DB_PORT: ${NOSQL_DB_PORT}
+      NOSQL_DB_NAME: ${NOSQL_DB_NAME}
+      NOSQL_DB_USER: ${NOSQL_DB_USER}
+      NOSQL_DB_PASSWORD: ${NOSQL_DB_PASSWORD}
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - ./backend:/backend
+    logging:
+      driver: json-file
+      options:
+        max-size: ${LOG_MAX_SIZE}
+        max-file: ${LOG_MAX_FILE}
+
+volumes:
+  mysql_data:

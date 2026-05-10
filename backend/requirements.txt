@@ -1,0 +1,22 @@
+# Web framework - Core Django and REST API support
+django>=6.0.5
+djangorestframework>=3.17.1
+
+# Environment - Read settings from environment variables
+django-environ>=0.13.0
+
+# Database - MySQL
+mysqlclient>=2.2.8
+
+# Auth - JWT
+djangorestframework-simplejwt>=5.3.1
+
+# API - CORS
+django-cors-headers>=4.9.0
+
+# API - Documentation
+drf-spectacular>=0.28.0
+
+# Test - Pytest runner and Django integration
+pytest>=8.0.0
+pytest-django>=4.9.0

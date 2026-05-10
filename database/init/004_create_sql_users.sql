@@ -15,6 +15,8 @@ WITH
 
 GRANT ALL PRIVILEGES ON sql_db.* TO 'sql_admin' @'%';
 
+GRANT ALL PRIVILEGES ON test_sql_db.* TO 'sql_admin' @'%';
+
 GRANT SELECT, INSERT , UPDATE, DELETE ON sql_db.* TO 'sql_app' @'%';
 
 GRANT SELECT ON sql_db.* TO 'sql_readonly' @'%';

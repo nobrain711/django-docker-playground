@@ -15,6 +15,8 @@ WITH
 
 GRANT ALL PRIVILEGES ON nosql_db.* TO 'nosql_admin' @'%';
 
+GRANT ALL PRIVILEGES ON test_nosql_db.* TO 'nosql_admin' @'%';
+
 GRANT INSERT ON nosql_db.logs TO 'nosql_writer' @'%';
 
 GRANT SELECT ON nosql_db.logs TO 'nosql_readonly' @'%';
